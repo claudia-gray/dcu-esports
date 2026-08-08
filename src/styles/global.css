@@ -1,5 +1,24 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: true;
+
+  --color-base-100: #1d1d1d;
+  --color-base-200: #4d4d4d;
+  --color-base-content: #ffffff;
+
+  --color-primary: #009dfa;
+  --color-secondary: #716bff;
+  --color-accent: #a556ff;
+
+  --color-primary-content: #ffffff;
+  --color-secondary-content: #ffffff;
+  --color-accent-content: #ffffff;
+}
 
 @theme {
   --font-heading: var(--font-bbh-hegarty);

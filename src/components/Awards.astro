@@ -137,11 +137,7 @@ const getRankStyles = (rank: number) => {
     <div
         class:list={["card card-side", getRankStyles(featuredAward.rank).card]}
     >
-        <div
-            class="badge absolute top-4 right-4 border-yellow-300 bg-yellow-400 text-yellow-950"
-        >
-            Featured
-        </div>
+        <div class="badge badge-warning absolute top-4 right-4">Featured</div>
         <figure class="pl-6 text-6xl">
             {featuredAward.emoji}
         </figure>
@@ -171,7 +167,7 @@ const getRankStyles = (rank: number) => {
         {
             games.map((game) => (
                 <div>
-                    <h2 class="border-b border-white/10 pb-1 mb-4 font-heading text-2xl font-bold">
+                    <h2 class="border-b border-base-300 pb-1 mb-4 font-heading text-2xl font-bold">
                         {game.name}
                     </h2>
 
@@ -204,7 +200,7 @@ const getRankStyles = (rank: number) => {
                                                 ({award.date})
                                             </p>
                                             {award.description && (
-                                                <p class="text-sm text-gray-400">
+                                                <p class="text-sm text-base-content/60">
                                                     {award.description}
                                                 </p>
                                             )}
