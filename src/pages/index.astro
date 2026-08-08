@@ -2,6 +2,8 @@
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import About from "../components/About.astro";
+import Games from "../components/Games.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 ---
 
@@ -12,7 +14,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
     </head>
     <body>
         <Header />
-        <main>blah blah blah content etc etc</main>
+        <main class="mx-auto max-w-2xl my-24 space-y-12">
+            <About />
+            <Games />
+        </main>
         <Footer />
     </body>
 </html>
