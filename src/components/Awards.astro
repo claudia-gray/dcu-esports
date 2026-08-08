@@ -1,0 +1,147 @@
+---
+const featuredAward = {
+    game: "VALORANT",
+    tournament: "IECS National Finals ('26)",
+    placement: "🏆 Winner",
+    rank: 1,
+    description: "Defeated UCD 2-0 in the Grand Final.",
+};
+const awards = [
+    {
+        game: "League of Legends",
+        tournament: "IECS National Finals ('26)",
+        placement: "🥈 Runner Up",
+        rank: 2,
+    },
+    {
+        game: "VALORANT",
+        tournament: "IECS Premier Division (Spring '26)",
+        placement: "🏆 Winner",
+        rank: 1,
+    },
+    {
+        game: "League of Legends",
+        tournament: "IECS Premier Division (Spring '26)",
+        placement: "??",
+        rank: 0,
+    },
+    {
+        game: "VALORANT",
+        tournament: "IECS Open Division (Spring '26)",
+        placement: "🥈 Runner Up",
+        rank: 2,
+    },
+    {
+        game: "Counter-Strike 2",
+        tournament: "IECS Open Division (Spring '26)",
+        placement: "🥉 3rd",
+        rank: 3,
+    },
+    {
+        game: "Marvel Rivals",
+        tournament: "IECS Open Division (Spring '26)",
+        placement: "🏆 Winner",
+        rank: 1,
+    },
+    {
+        game: "VALORANT",
+        tournament: "IECS Open Division (Winter '25)",
+        placement: "🥈 Runner Up",
+        rank: 2,
+    },
+    {
+        game: "League of Legends",
+        tournament: "IECS Premier Division (Winter '25)",
+        placement: "🥉 3rd-4th",
+        rank: 3,
+    },
+    {
+        game: "Counter-Strike 2",
+        tournament: "IECS Open Division (Winter '25)",
+        placement: "🥉 3rd-4th",
+        rank: 3,
+    },
+    {
+        game: "League of Legends",
+        tournament: "IECS Open Division (Winter '25)",
+        placement: "🥉 3rd-4th",
+        rank: 3,
+    },
+];
+
+const getRankStyles = (rank: number) => {
+    switch (rank) {
+        case 1:
+            return {
+                card: "border-yellow-400/40 bg-yellow-400/10",
+                accent: "bg-yellow-400",
+                placement: "text-yellow-300",
+            };
+
+        case 2:
+            return {
+                card: "border-slate-300/40 bg-slate-300/10",
+                accent: "bg-slate-300",
+                placement: "text-slate-200",
+            };
+
+        case 3:
+            return {
+                card: "border-orange-500/40 bg-orange-500/10",
+                accent: "bg-orange-500",
+                placement: "text-orange-400",
+            };
+
+        default:
+            return {
+                card: "border-white/40 bg-white/10",
+                accent: "bg-white",
+                placement: "text-gray-300",
+            };
+    }
+};
+---
+
+<div id="awards" class="space-y-6">
+    <h1 class="font-heading text-4xl">Awards & Achievements</h1>
+
+    <div
+        class:list={[
+            "rounded-lg border p-6",
+            getRankStyles(featuredAward.rank).card,
+        ]}
+    >
+        <h2
+            class:list={[
+                "font-bold",
+                getRankStyles(featuredAward.rank).placement,
+            ]}
+        >
+            {featuredAward.placement}
+        </h2>
+        <h1 class="font-bold text-2xl">
+            {featuredAward.game} - {featuredAward.tournament}
+        </h1>
+        {featuredAward.description && <p>{featuredAward.description}</p>}
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+        {
+            awards.map((award) => {
+                const style = getRankStyles(award.rank);
+
+                return (
+                    <div class:list={["rounded-lg border p-6", style.card]}>
+                        <h2 class:list={["font-bold", style.placement]}>
+                            {award.placement}
+                        </h2>
+                        <h1 class="font-bold text-2xl">
+                            {award.game} - {award.tournament}
+                        </h1>
+                        {award.description && <p>{award.description}</p>}
+                    </div>
+                );
+            })
+        }
+    </div>
+</div>

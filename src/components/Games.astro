@@ -5,40 +5,40 @@ import LoL from "../assets/games/league of legends.jpeg";
 import RL from "../assets/games/rocket league.jpg";
 import CS2 from "../assets/games/counter-strike 2.jpg";
 import Overwatch from "../assets/games/overwatch.jpg";
-import MarvelRivals from "../assets/games/marvel rivals.jpeg"
+import MarvelRivals from "../assets/games/marvel rivals.jpeg";
 
 const games = [
     {
         title: "VALORANT",
         image: Valorant,
-        description: "short description"
+        description: "short description",
     },
     {
         title: "League of Legends",
         image: LoL,
-        description: "short description"
+        description: "short description",
     },
     {
         title: "Rocket League",
         image: RL,
-        description: "short description"
+        description: "short description",
     },
     {
         title: "Counter-Strike 2",
         image: CS2,
-        description: "short description"
+        description: "short description",
     },
     {
         title: "Overwatch",
         image: Overwatch,
-        description: "short description"
+        description: "short description",
     },
     {
         title: "Marvel Rivals",
         image: MarvelRivals,
-        description: "short description"
+        description: "short description",
     },
-]
+];
 ---
 
 <div id="games" class="space-y-6">
@@ -54,12 +54,8 @@ const games = [
                         class="aspect-[5/7] w-full object-cover"
                     />
                     <div class="p-2">
-                        <h2 class="font-bold text-lg">
-                            {game.title}
-                        </h2>
-                        <p>
-                            {game.description}
-                        </p>
+                        <h2 class="font-bold text-lg">{game.title}</h2>
+                        <p>{game.description}</p>
                     </div>
                 </div>
             ))
