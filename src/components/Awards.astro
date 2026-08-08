@@ -137,7 +137,11 @@ const getRankStyles = (rank: number) => {
     <div
         class:list={["card card-side", getRankStyles(featuredAward.rank).card]}
     >
-        <div class="badge absolute top-4 right-4 border-yellow-300 bg-yellow-400 text-yellow-950">Featured</div>
+        <div
+            class="badge absolute top-4 right-4 border-yellow-300 bg-yellow-400 text-yellow-950"
+        >
+            Featured
+        </div>
         <figure class="pl-6 text-6xl">
             {featuredAward.emoji}
         </figure>
@@ -150,10 +154,16 @@ const getRankStyles = (rank: number) => {
             >
                 {featuredAward.placement}
             </h2>
-             <h1 class="font-bold text-2xl">
-            {featuredAward.game} - {featuredAward.tournament} ({featuredAward.date})
-        </h1>
-        {featuredAward.description && <p class="text-base">{featuredAward.description}</p>}
+            <h1 class="font-bold text-2xl">
+                {featuredAward.game} - {featuredAward.tournament} ({
+                    featuredAward.date
+                })
+            </h1>
+            {
+                featuredAward.description && (
+                    <p class="text-base">{featuredAward.description}</p>
+                )
+            }
         </div>
     </div>
 
@@ -190,7 +200,9 @@ const getRankStyles = (rank: number) => {
                                             <h1 class="font-bold text-lg">
                                                 {award.tournament}
                                             </h1>
-                                            <p class="text-base">({award.date})</p>
+                                            <p class="text-base">
+                                                ({award.date})
+                                            </p>
                                             {award.description && (
                                                 <p class="text-sm text-gray-400">
                                                     {award.description}
@@ -198,7 +210,9 @@ const getRankStyles = (rank: number) => {
                                             )}
                                         </div>
 
-                                        {index < game.awards.length - 1 && <hr />}
+                                        {index < game.awards.length - 1 && (
+                                            <hr />
+                                        )}
                                     </li>
                                 );
                             })}
