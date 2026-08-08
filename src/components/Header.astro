@@ -1,12 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE_TITLE } from "../consts";
+import Logo from "../assets/logo.png";
 import HeaderLink from "./HeaderLink.astro";
 ---
 
 <header>
-    <nav>
-        <h2 class="font-heading"><a href="/">{SITE_TITLE}</a></h2>
-        <div>
+    <nav class="flex items-center justify-between p-4">
+        <a href="/" class="flex items-center">
+            <Image src={Logo} alt="DCU Esports Logo" width="40" />
+            <h2 class="font-heading text-3xl ml-2">{SITE_TITLE}</h2>
+        </a>
+        <div class="flex gap-6 font-bold">
             <HeaderLink href="#">Home</HeaderLink>
             <HeaderLink href="#about">About</HeaderLink>
         </div>
