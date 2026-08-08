@@ -6,19 +6,19 @@ import { SITE_TITLE } from "../consts";
 const today = new Date();
 ---
 
-<footer class="flex items-center p-4">
-    <div class="flex-1">
-        <a href="/" class="flex items-center">
+<footer class="footer sm:footer-horizontal bg-neutral text-neutral-content p-4 gap-y-4">
+    <aside>
+        <a href="/" class="flex">
             <Image src={Logo} alt="DCU Esports Logo" width="30" />
             <h2 class="font-heading text-xl ml-2">{SITE_TITLE}</h2>
         </a>
-    </div>
+    </aside>
 
-    <div class="flex-1 text-center">
+    <div class="sm:place-self-center">
         &copy; {today.getFullYear()} DCU Esports Society. All rights reserved.
     </div>
 
-    <div class="flex-1 flex justify-end gap-2">
+    <nav class="grid grid-flow-col gap-2 sm:place-self-center sm:justify-self-end">
         <a href="https://www.instagram.com/dcuesports" target="_blank">
             <span class="sr-only">Follow DCU Esports on Instagram</span>
             <svg
@@ -95,5 +95,5 @@ const today = new Date();
                 </g>
             </svg>
         </a>
-    </div>
+    </nav>
 </footer>

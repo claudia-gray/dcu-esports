@@ -41,20 +41,22 @@ const games = [
 ];
 ---
 
-<div id="games" class="scroll-mt-24 space-y-6">
+<div id="games" class="scroll-mt-24 space-y-4">
     <h1 class="font-heading text-4xl">Games</h1>
 
-    <div class="flex flex-wrap justify-between gap-y-8">
+    <div class="grid gap-4 grid-cols-2 sm:grid-cols-3">
         {
             games.map((game) => (
-                <div class="w-48 overflow-hidden rounded-lg bg-red-500">
-                    <Image
-                        src={game.image}
-                        alt={`${game.title} artwork`}
-                        class="aspect-[5/7] w-full object-cover"
-                    />
-                    <div class="p-2">
-                        <h2 class="font-bold text-lg">{game.title}</h2>
+                <div class="card relative overflow-hidden bg-base-200">
+                    <figure class="aspect-[5/7]">
+                        <Image
+                            src={game.image}
+                            alt={`${game.title} artwork`}
+                            class="h-full w-full object-cover"
+                        />
+                    </figure>
+                    <div class="absolute inset-x-0 bottom-0 bg-black/80 p-4">
+                        <h2 class="card-title">{game.title}</h2>
                         <p>{game.description}</p>
                     </div>
                 </div>
